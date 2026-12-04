@@ -1,0 +1,36 @@
+# Apache / LiteSpeed (Hostinger) settings for this static site.
+# Works on any domain: the temporary hostingersite.com address and the real one.
+# GitHub Pages ignores this file.
+
+Options -Indexes -MultiViews +FollowSymLinks
+
+# Serve index.html for folder URLs such as /personal-injury/.
+# index.html comes first so a leftover WordPress index.php never takes over.
+DirectoryIndex index.html index.htm
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Add the trailing slash to folder URLs: /personal-injury -> /personal-injury/
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+  # Serve a folder's index.html directly, in case DirectoryIndex is overridden.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*?)/?$ $1/index.html [L]
+
+  # Stop here for anything that exists. No WordPress-style catch-all.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+</IfModule>
+
+# Unknown URLs get the site's own 404 page.
+ErrorDocument 404 /404.html
+
+# Keep scripts and docs in the repository from being served.
+<FilesMatch "\.(py|md|yml)$">
+  Require all denied
+</FilesMatch>
