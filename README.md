@@ -18,6 +18,7 @@ A static copy of https://www.thelackeylawfirm.com/, moved off WordPress so it ca
 | `assets/js/site.js` | The one small script every page uses: mobile menu, nav dropdowns, tabs (no jQuery) |
 | `assets/icons.svg`, `assets/fonts/` | Icon sprite (`<svg><use href="assets/icons.svg#i-phone"/></svg>`) and the Montserrat / Mulish woff2 files |
 | `style/` | Brand & style guide with a sample home page (not linked from the site, `noindex`). Every page follows it |
+| `.htaccess` | Server settings for Apache/LiteSpeed hosts such as Hostinger: serves `index.html` for folder URLs like `/personal-injury/`, adds missing trailing slashes, uses `404.html`, and blocks any leftover WordPress rewrite. Works on any domain. GitHub Pages ignores it |
 | `.github/workflows/update-blog-feeds.yml` | Runs that script automatically on every push to `main` |
 
 Old WordPress URLs that used to 301-redirect (e.g. `/dui-and-traffic/`, `/personal-injury-lawyer-in-madison-al/`) have small redirect pages so existing links keep working.
