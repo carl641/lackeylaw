@@ -12,6 +12,31 @@ DirectoryIndex index.html index.htm
   RewriteEngine On
   RewriteBase /
 
+  # Old WordPress URLs reported as 404 in Search Console: 301 to the closest page,
+  # or to the home page when there is no similar page.
+  RewriteRule ^criminal-defense-lawyer-in-scottsboro-al-the-lackey-law-firm/?$ /dui-traffic/ [R=301,L]
+  RewriteRule ^huntsville-personal-injury-lawyers/?$ /personal-injury/ [R=301,L]
+  RewriteRule ^huntsville-criminal-defense-lawyer/?$ /dui-traffic/ [R=301,L]
+  RewriteRule ^decatur-al-personal-injury-lawyer-the-lackey-law-firm/?$ /areas-we-serve/decatur-al/ [R=301,L]
+  RewriteRule ^huntsville-dui-lawyer-the-lackey-law-firm/?$ /huntsville-dui-lawyer/ [R=301,L]
+  RewriteRule ^civil-law-huntsville-the-lackey-law-firm/?$ / [R=301,L]
+  RewriteRule ^alabama-criminal-defense-lawyer-the-lackey-law-firm/?$ /dui-traffic/ [R=301,L]
+  RewriteRule ^real-estate-law-2/?$ / [R=301,L]
+  RewriteRule ^personal-injury-lawyer-in-jackson-county-at-the-lackey-law-firm/?$ /areas-we-serve/scottsboro-al/ [R=301,L]
+  RewriteRule ^areas-we-serve/personal-injury-lawyer-in-decatur-al/?$ /areas-we-serve/decatur-al/ [R=301,L]
+  RewriteRule ^author/justinlackeylawgmail-com/?$ /justin-lackey/ [R=301,L]
+  RewriteRule ^areas-of-practice/?$ / [R=301,L]
+  RewriteRule ^personal-injury-lawyer-in-pleasant-hill-al-the-lackey-law-firm/?$ /personal-injury/ [R=301,L]
+  RewriteRule ^category/news/?$ /blog/ [R=301,L]
+  RewriteRule ^working-with-a-huntsville-real-estate-lawyer/?$ / [R=301,L]
+  RewriteRule ^personal-injury-lawyer-in-dutton-al-the-lackey-law-firm/?$ /areas-we-serve/scottsboro-al/ [R=301,L]
+  RewriteRule ^areas-we-serve/huntsville-al/?$ / [R=301,L]
+  RewriteRule ^personal-injury-lawyer-in-huntsville-al/?$ / [R=301,L]
+  # Old WordPress theme, plugin and core files, and stray wildcard URLs.
+  RewriteRule ^wp-content/ / [R=301,L]
+  RewriteRule ^wp-[^/]*\.php$ / [R=301,L]
+  RewriteRule ^\*$ / [R=301,L]
+
   # Add the trailing slash to folder URLs: /personal-injury -> /personal-injury/
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_URI} !/$

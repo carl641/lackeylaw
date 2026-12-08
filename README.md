@@ -21,7 +21,7 @@ A static copy of https://www.thelackeylawfirm.com/, moved off WordPress so it ca
 | `.htaccess` | Server settings for Apache/LiteSpeed hosts such as Hostinger: serves `index.html` for folder URLs like `/personal-injury/`, adds missing trailing slashes, uses `404.html`, and blocks any leftover WordPress rewrite. Works on any domain. GitHub Pages ignores it |
 | `.github/workflows/update-blog-feeds.yml` | Runs that script automatically on every push to `main` |
 
-Old WordPress URLs that used to 301-redirect (e.g. `/dui-and-traffic/`, `/personal-injury-lawyer-in-madison-al/`) have small redirect pages so existing links keep working.
+Old WordPress URLs that used to 301-redirect (e.g. `/dui-and-traffic/`, `/personal-injury-lawyer-in-madison-al/`) have small redirect pages so existing links keep working. Old URLs that Search Console reported as 404 also get a real 301 in `.htaccess` (to the closest page, or the home page when nothing is similar); add new ones there and as a redirect page.
 
 ## Design system
 
