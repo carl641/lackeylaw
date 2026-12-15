@@ -613,6 +613,8 @@
   .scroller > * { scroll-snap-align: start; }
   .scroller img { height: 96px; width: auto; max-width: 100%; object-fit: contain; margin-inline: auto; border-radius: 0; }
   .scroller .card { text-align: center; align-items: center; }
+  .scroller .avvo-badge-link { display: block; margin-inline: auto; }
+  .scroller .avvo-badge { display: block; height: 96px; width: auto; aspect-ratio: 280 / 220; }
   .scroller .award-icon { display: grid; place-items: center; height: 96px; font-size: 3.5rem; color: var(--c-maroon-700); margin-inline: auto; }
   .scroller.is-auto { scroll-snap-type: none; scrollbar-width: none; }
   .scroller.is-auto::-webkit-scrollbar { display: none; }
