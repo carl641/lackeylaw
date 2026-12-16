@@ -10,7 +10,9 @@ What it updates
      gets the 3 newest posts (image, date, title, excerpt, Read More link) between them.
   2. The blog listing pages blog/, blog/2/, blog/3/ ... : 6 posts per page, newest first,
      with page-number links. New pages are created (and surplus ones removed) as needed.
-  3. sitemap.xml: every post and every blog listing page is listed.
+  3. sitemap.xml: every post and the first blog page are listed; redirect pages, noindex pages
+     and blog/2/ onwards are left out; each entry gets a <lastmod> from the page's
+     article:modified_time (bump that meta tag when a page's content changes).
   4. Every blog post: has its body headings renumbered to H2 > H3 > H4 with no skipped levels; empty
      paragraphs and stray line breaks left by the old editor are removed (title lines
      typed as "Title<br>text" become real headings, typed lists become lists, and one-item lists used as subsection titles become subheadings; numbered
@@ -508,23 +510,47 @@ def update_listing(posts, changed):
 
 
 # ------------------------------------------------------------------- sitemap
+def _page_file(url):
+    return os.path.join(ROOT, url[len(SITE) + 1:], "index.html")
+
+
+def _lastmod(url):
+    """The page's own last-modified date (article:modified_time, else the schema dateModified)."""
+    s = open(_page_file(url), encoding="utf-8").read()
+    m = (re.search(r'<meta property="article:modified_time" content="(\d{4}-\d{2}-\d{2})', s)
+         or re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', s))
+    return m.group(1) if m else None
+
+
+def _sitemap_ok(url):
+    """Only real, indexable pages: not deleted, not a redirect page, not noindex, not blog/2/ and later."""
+    if not url.startswith(SITE + "/") or re.search(r"/blog/\d+/$", url):
+        return False
+    f = _page_file(url)
+    if not os.path.exists(f):
+        return False
+    s = open(f, encoding="utf-8").read()
+    return 'http-equiv="refresh"' not in s and not re.search(r'<meta name="robots" content="[^"]*noindex', s)
+
+
 def update_sitemap(posts, total, changed):
     path = os.path.join(ROOT, "sitemap.xml")
     if not os.path.exists(path):
         return
     s = open(path, encoding="utf-8").read()
     locs = set(re.findall(r"<loc>([^<]+)</loc>", s))
-    want = [f"{SITE}/{p['slug']}/" for p in posts] + [f"{SITE}/blog/"] + [f"{SITE}/blog/{k}/" for k in range(2, total + 1)]
-    # drop entries whose page no longer exists (a deleted post, or a blog page no longer needed)
-    stale = [l for l in locs if l.startswith(SITE + "/")
-             and not os.path.exists(os.path.join(ROOT, l[len(SITE) + 1:], "index.html"))]
-    missing = [u for u in want if u not in locs]
-    if not missing and not stale:
-        return
-    urls = sorted((locs - set(stale)) | set(missing), key=lambda u: (u != f"{SITE}/", u))
-    s = re.sub(r"(<urlset[^>]*>).*(</urlset>)", lambda m: m.group(1) + "\n" + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + m.group(2), s, flags=re.S)
-    changed.append(path)
-    open(path, "w", encoding="utf-8").write(s)
+    # every post and the first blog page; blog/2/ and later are left out (thin, paginated lists)
+    want = [f"{SITE}/{p['slug']}/" for p in posts] + [f"{SITE}/blog/"]
+    urls = sorted(u for u in locs | set(want) if _sitemap_ok(u))
+    urls.sort(key=lambda u: u != f"{SITE}/")
+    entries = ""
+    for u in urls:
+        lm = _lastmod(u)
+        entries += f"  <url><loc>{u}</loc>" + (f"<lastmod>{lm}</lastmod>" if lm else "") + "</url>\n"
+    new = re.sub(r"(<urlset[^>]*>).*(</urlset>)", lambda m: m.group(1) + "\n" + entries + m.group(2), s, flags=re.S)
+    if new != s:
+        changed.append(path)
+        open(path, "w", encoding="utf-8").write(new)
 
 
 def main():

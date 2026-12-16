@@ -21,7 +21,7 @@ A static copy of https://www.thelackeylawfirm.com/, moved off WordPress so it ca
 | `.htaccess` | Server settings for Apache/LiteSpeed hosts such as Hostinger: serves `index.html` for folder URLs like `/personal-injury/`, adds missing trailing slashes, uses `404.html`, and blocks any leftover WordPress rewrite. Works on any domain. GitHub Pages ignores it |
 | `.github/workflows/update-blog-feeds.yml` | Runs that script automatically on every push to `main` |
 
-Old WordPress URLs that used to 301-redirect (e.g. `/dui-and-traffic/`, `/personal-injury-lawyer-in-madison-al/`) have small redirect pages so existing links keep working. Old URLs that Search Console reported as 404 also get a real 301 in `.htaccess` (to the closest page, or the home page when nothing is similar); add new ones there and as a redirect page.
+Old WordPress URLs that used to 301-redirect (e.g. `/dui-and-traffic/`, `/personal-injury-lawyer-in-madison-al/`) have small redirect pages so existing links keep working. Every redirect page also has a real 301 in `.htaccess` (to the closest page, or the home page when nothing is similar), as do old URLs that Search Console reported as 404. When you retire a URL, add both, point internal links straight at the new page, and run the blog script so the sitemap drops it.
 
 ## Design system
 
@@ -46,7 +46,7 @@ The blog feeds are **generated, not hand-edited**. `scripts/update_blog_feeds.py
 
 - the **Latest News** section on the home page: the 3 newest posts, each with its featured image, date, title, a short excerpt and a Read More link;
 - the **blog listing pages** `blog/`, `blog/2/`, `blog/3/` … (between `<!-- blog-listing:start -->` and `<!-- blog-listing:end -->`): 6 posts per page, newest first, using the same cards as Latest News, with page-number links. A new page is created automatically when the posts no longer fit, and a surplus one is removed;
-- **`sitemap.xml`**: every post and blog page is listed, and entries for deleted pages are removed.
+- **`sitemap.xml`**: every post and the first blog page are listed; deleted pages, redirect pages, `noindex` pages and `blog/2/` onwards are left out. Each entry gets a `<lastmod>` taken from the page's `article:modified_time` meta tag, so **update that tag (and the schema `dateModified`) whenever you change a page's content**.
 
 **It runs automatically.** The GitHub Action in `.github/workflows/update-blog-feeds.yml` runs the script on every push to `main`, commits any changes and asks GitHub Pages to rebuild. You can also run it yourself with `python3 scripts/update_blog_feeds.py` (only Python 3.11+ is needed, no packages). Running it twice changes nothing the second time. `--check` reports anything out of date without changing files.
 

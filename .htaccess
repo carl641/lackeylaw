@@ -12,6 +12,11 @@ DirectoryIndex index.html index.htm
   RewriteEngine On
   RewriteBase /
 
+  # One host: send the bare domain to www (other hosts, such as a temporary
+  # preview address, are left alone).
+  RewriteCond %{HTTP_HOST} ^thelackeylawfirm\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.thelackeylawfirm.com/$1 [R=301,L]
+
   # Old WordPress URLs reported as 404 in Search Console: 301 to the closest page,
   # or to the home page when there is no similar page.
   RewriteRule ^criminal-defense-lawyer-in-scottsboro-al-the-lackey-law-firm/?$ /dui-traffic/ [R=301,L]
@@ -25,7 +30,6 @@ DirectoryIndex index.html index.htm
   RewriteRule ^real-estate-law-2/?$ / [R=301,L]
   RewriteRule ^personal-injury-lawyer-in-jackson-county-at-the-lackey-law-firm/?$ /areas-we-serve/scottsboro-al/ [R=301,L]
   RewriteRule ^areas-we-serve/personal-injury-lawyer-in-decatur-al/?$ /areas-we-serve/decatur-al/ [R=301,L]
-  RewriteRule ^author/justinlackeylawgmail-com/?$ /justin-lackey/ [R=301,L]
   RewriteRule ^areas-of-practice/?$ / [R=301,L]
   RewriteRule ^personal-injury-lawyer-in-pleasant-hill-al-the-lackey-law-firm/?$ /personal-injury/ [R=301,L]
   RewriteRule ^category/news/?$ /blog/ [R=301,L]
@@ -33,6 +37,37 @@ DirectoryIndex index.html index.htm
   RewriteRule ^personal-injury-lawyer-in-dutton-al-the-lackey-law-firm/?$ /areas-we-serve/scottsboro-al/ [R=301,L]
   RewriteRule ^areas-we-serve/huntsville-al/?$ / [R=301,L]
   RewriteRule ^personal-injury-lawyer-in-huntsville-al/?$ / [R=301,L]
+  # Trashed WordPress location pages still in Search Console.
+  RewriteRule ^areas-we-serve__trashed/decatur-al/?$ /areas-we-serve/decatur-al/ [R=301,L]
+  RewriteRule ^areas-we-serve__trashed/athens-al/?$ /areas-we-serve/athens-al/ [R=301,L]
+  RewriteRule ^areas-we-serve__trashed/scottsboro-al/?$ /areas-we-serve/scottsboro-al/ [R=301,L]
+  RewriteRule ^areas-we-serve__trashed/?(.*)$ /areas-we-serve/$1 [R=301,L]
+
+  # Duplicate service pages: keep the URL the main menu links to.
+  RewriteRule ^huntsville-auto-accident-lawyer/?$ /auto-accidents/ [R=301,L]
+  RewriteRule ^huntsville-wrongful-death-lawyer/?$ /wrongful-death/ [R=301,L]
+  RewriteRule ^huntsville-18-wheeler-wreck-lawyer/?$ /18-wheeler-wrecks/ [R=301,L]
+
+  # Older location and service URLs.
+  RewriteRule ^personal-injury-lawyer-in-scottsboro/?$ /areas-we-serve/scottsboro-al/ [R=301,L]
+  RewriteRule ^personal-injury-lawyer-in-decatur-al/?$ /areas-we-serve/decatur-al/ [R=301,L]
+  RewriteRule ^areas-we-serve/personal-injury-lawyer-in-athens-al/?$ /areas-we-serve/athens-al/ [R=301,L]
+  RewriteRule ^areas-we-serve/personal-injury-lawyer-in-scottsboro-al/?$ /areas-we-serve/scottsboro-al/ [R=301,L]
+  RewriteRule ^personal-injury-lawyer-in-madison-al/?$ /areas-we-serve/madison-al/ [R=301,L]
+  RewriteRule ^alabama-personal-injury-lawyer/?$ /personal-injury/ [R=301,L]
+  RewriteRule ^personal-injury-lawyer-huntsville/?$ / [R=301,L]
+
+  # Old URLs that had only a redirect page (meta refresh), now real 301s too.
+  RewriteRule ^2020-review-busy-year-results-in-millions-of-dollars-recovered-for-lackey-clients/?$ /2020-review-busy-year-results-in-millions-of-dollars-recovered-for-lackey-clients-2/ [R=301,L]
+  RewriteRule ^justin-lackey-settles-3-wreck-cases-totaling-975000-00/?$ /justin-lackey-settles-3-wreck-cases-totaling-975000/ [R=301,L]
+  RewriteRule ^dui-and-traffic/?$ /dui-traffic/ [R=301,L]
+  RewriteRule ^huntsville-criminal-lawyer-near-me-the-lackey-law-firm/?$ / [R=301,L]
+  RewriteRule ^huntsville-criminal-lawyer/?$ / [R=301,L]
+  RewriteRule ^huntsville-estate-planning-lawyer/?$ /estate-planning/ [R=301,L]
+  RewriteRule ^real-estate-law/?$ / [R=301,L]
+  RewriteRule ^sitemap/?$ /sitemap.xml [R=301,L]
+  RewriteRule ^author/.*$ /justin-lackey/ [R=301,L]
+
   # Old WordPress theme, plugin and core files, and stray wildcard URLs.
   RewriteRule ^wp-content/ / [R=301,L]
   RewriteRule ^wp-[^/]*\.php$ / [R=301,L]
