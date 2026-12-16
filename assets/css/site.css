@@ -204,6 +204,7 @@
   .card p { color: var(--color-muted); font-size: var(--fs-small); }
   .card--link:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
   .card--link a.card__cover { position: absolute; inset: 0; border-radius: inherit; }  /* whole-card click target */
+  .card--link a.card__more::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }  /* the descriptive link covers the whole card */
   .card__icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--c-maroon-100); color: var(--c-maroon-700); transition: background var(--dur), color var(--dur); }
   .card__icon svg { width: 26px; height: 26px; }
   .card--link:hover .card__icon { background: var(--c-maroon-700); color: var(--c-gold-400); }
@@ -284,6 +285,7 @@
   .accordion details { border-bottom: 1px solid var(--color-border); }
   .accordion summary { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-5) 0; cursor: pointer; list-style: none; font-family: var(--font-heading); font-weight: var(--fw-bold); font-size: 1.0625rem; color: var(--c-ink); }
   .accordion summary::-webkit-details-marker { display: none; }
+  .accordion summary > :is(h2, h3, h4) { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; }  /* FAQ questions marked as headings look like the other questions */
   .accordion summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c-maroon-100); color: var(--c-maroon-700); font-size: 1.25rem; font-weight: var(--fw-semi); transition: transform var(--dur) var(--ease), background var(--dur); }
   .accordion details[open]:not(.is-closing) summary::after { transform: rotate(45deg); background: var(--c-maroon-700); color: var(--c-gold-400); }
   .accordion summary:hover { color: var(--c-maroon-700); }
